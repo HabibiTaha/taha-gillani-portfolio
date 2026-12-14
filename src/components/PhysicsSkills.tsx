@@ -4,23 +4,20 @@ import { Engine, World, Bodies, Mouse, MouseConstraint, Composite, Body } from '
 const CYBER_COLORS = ['#00FFFF', '#FF00FF', '#FFFF00', '#00FF00']; // Cyan, Magenta, Yellow, Neon Green
 
 const SKILL_CATEGORIES: { [key: string]: number } = {
-  // Column 0: Languages & Core
-  "Python": 0, "C++": 0, "Lua": 0, "VBA": 0, "HTML/CSS": 0, "JSON": 0, "SQL": 0,
-  // Column 1: Full-Stack & Web
-  "JavaScript": 1, "React": 1, "Node.js": 1, "Express": 1, "Firebase": 1, "PostgreSQL": 1, "MySQL": 1,
-  // Column 2: AI & Agentic Systems
-  "AI Engineering": 2, "LLMs & SLMs": 2, "RAG Pipelines": 2, "Agentic Workflows": 2, "Tool Calling": 2, "Prompt Engineering": 2, "PyTorch": 2,
-  // Column 3: Cloud & DevOps
-  "AWS": 3, "Lambda": 3, "DynamoDB": 3, "SageMaker": 3, "Docker": 3, "Git": 3, "Linux/Bash": 3, "Copilot Studio": 3,
-  // Column 4: Enterprise & Analytics
-  "Microsoft 365": 4, "Power BI": 4, "Power Automate": 4, "Microsoft Dataverse": 4, "SAP": 4
+  // Column 0: Development
+  "Python": 0, "JavaScript": 0, "React": 0, "Node.js": 0, "VBA": 0,
+  // Column 1: Data & Cloud
+  "SQL": 1, "PostgreSQL": 1, "MySQL": 1, "AWS": 1, "Docker": 1, "Git": 1,
+  // Column 2: AI & Automation
+  "AI Agents & Workflows": 2, "Prompt Engineering": 2, "RAG": 2, "Power Automate": 2,
+  // Column 3: Enterprise & Analytics
+  "Copilot Studio": 3, "Microsoft Dataverse": 3, "Power BI": 3, "SAP": 3
 };
 
 const CATEGORY_NAMES = [
-  "Languages & Core",
-  "Full-Stack & Web",
-  "AI & Agentic Systems",
-  "Cloud & DevOps",
+  "Development",
+  "Data & Cloud",
+  "AI & Automation",
   "Enterprise & Analytics"
 ];
 
@@ -101,15 +98,15 @@ export default function PhysicsSkills({ zeroGravity, onToggleGravity, stacked, o
         const currentWidth = dimensionsRef.current.width;
         const currentHeight = dimensionsRef.current.height;
         const isMobile = window.innerWidth < 768;
-        const numCols = isMobile ? 3 : 5;
+        const numCols = isMobile ? 3 : 4;
         const colWidth = currentWidth / numCols;
-        const colCounters = isMobile ? [0, 0, 0] : [0, 0, 0, 0, 0];
+        const colCounters = isMobile ? [0, 0, 0] : [0, 0, 0, 0];
 
         bodies.forEach((body) => {
           if (body.label && SKILL_CATEGORIES[body.label] !== undefined) {
             const catIndex = SKILL_CATEGORIES[body.label];
             const colIndex = isMobile 
-              ? (catIndex === 0 || catIndex === 1 ? 0 : catIndex === 2 ? 1 : 2)
+              ? (catIndex === 0 ? 0 : catIndex === 1 ? 1 : 2)
               : catIndex;
             const itemIndex = colCounters[colIndex]++;
             const blockHeight = (body as any).h || 42;
@@ -174,11 +171,10 @@ export default function PhysicsSkills({ zeroGravity, onToggleGravity, stacked, o
     Composite.add(engine.world, [wallLeft, wallRight, floor, ceiling]);
 
     const skills = [
-      "Python", "C++", "Lua", "VBA", "HTML/CSS", "JSON", "SQL",
-      "JavaScript", "React", "Node.js", "Express", "Firebase", "PostgreSQL", "MySQL",
-      "AI Engineering", "LLMs & SLMs", "RAG Pipelines", "Agentic Workflows", "Tool Calling", "Prompt Engineering", "PyTorch",
-      "AWS", "Lambda", "DynamoDB", "SageMaker", "Docker", "Git", "Linux/Bash", "Copilot Studio",
-      "Microsoft 365", "Power BI", "Power Automate", "Microsoft Dataverse", "SAP"
+      "Python", "JavaScript", "React", "Node.js", "VBA",
+      "SQL", "PostgreSQL", "MySQL", "AWS", "Docker", "Git",
+      "AI Agents & Workflows", "Prompt Engineering", "RAG", "Power Automate",
+      "Copilot Studio", "Microsoft Dataverse", "Power BI", "SAP"
     ];
 
     const isMobile = window.innerWidth < 768;
@@ -214,14 +210,14 @@ export default function PhysicsSkills({ zeroGravity, onToggleGravity, stacked, o
     // If initial state is stacked, organize them immediately
     if (stackedRef.current) {
       const isMobile = window.innerWidth < 768;
-      const numCols = isMobile ? 3 : 5;
+      const numCols = isMobile ? 3 : 4;
       const colWidth = width / numCols;
-      const colCounters = isMobile ? [0, 0, 0] : [0, 0, 0, 0, 0];
+      const colCounters = isMobile ? [0, 0, 0] : [0, 0, 0, 0];
       blocks.forEach((block) => {
         if (block.label && SKILL_CATEGORIES[block.label] !== undefined) {
           const catIndex = SKILL_CATEGORIES[block.label];
           const colIndex = isMobile 
-            ? (catIndex === 0 || catIndex === 1 ? 0 : catIndex === 2 ? 1 : 2)
+            ? (catIndex === 0 ? 0 : catIndex === 1 ? 1 : 2)
             : catIndex;
           const itemIndex = colCounters[colIndex]++;
           const blockHeight = (block as any).h || 42;
@@ -328,15 +324,15 @@ export default function PhysicsSkills({ zeroGravity, onToggleGravity, stacked, o
         if (stackedRef.current && engineRef.current) {
           const bodies = Composite.allBodies(engineRef.current.world);
           const isMobile = window.innerWidth < 768;
-          const numCols = isMobile ? 3 : 5;
+          const numCols = isMobile ? 3 : 4;
           const colWidth = w / numCols;
-          const colCounters = isMobile ? [0, 0, 0] : [0, 0, 0, 0, 0];
+          const colCounters = isMobile ? [0, 0, 0] : [0, 0, 0, 0];
 
           bodies.forEach((body) => {
             if (body.label && SKILL_CATEGORIES[body.label] !== undefined) {
               const catIndex = SKILL_CATEGORIES[body.label];
               const colIndex = isMobile 
-                ? (catIndex === 0 || catIndex === 1 ? 0 : catIndex === 2 ? 1 : 2)
+                ? (catIndex === 0 ? 0 : catIndex === 1 ? 1 : 2)
                 : catIndex;
               const itemIndex = colCounters[colIndex]++;
               const blockHeight = (body as any).h || 42;
@@ -438,13 +434,13 @@ export default function PhysicsSkills({ zeroGravity, onToggleGravity, stacked, o
         ctx.font = `700 ${isMobile ? 9 : 11}px "Space Mono", monospace`;
         ctx.textAlign = 'center';
         ctx.textBaseline = 'alphabetic';
-        const numCols = isMobile ? 3 : 5;
+        const numCols = isMobile ? 3 : 4;
         const colWidth = currentWidth / numCols;
         
         const mobileHeaders = [
-          "LANGS & WEB",
-          "AI SYSTEMS",
-          "CLOUD & ENTERPRISE"
+          "DEVELOPMENT",
+          "DATA & CLOUD",
+          "AI & ENTERPRISE"
         ];
 
         const headerY = isMobile ? 110 : 80;

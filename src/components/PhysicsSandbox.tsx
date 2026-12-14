@@ -41,11 +41,10 @@ export default function PhysicsSandbox({ zeroGravity }: PhysicsSandboxProps) {
     Composite.add(engine.world, [wallLeft, wallRight, floor, ceiling]);
 
     const skills = [
-      "Python", "C++", "Lua", "VBA", "HTML/CSS", "JSON", "SQL",
-      "JavaScript", "React", "Node.js", "Express", "Firebase", "PostgreSQL", "MySQL",
-      "AI Engineering", "LLMs & SLMs", "RAG Pipelines", "Agentic Workflows", "Tool Calling", "Prompt Engineering", "PyTorch",
-      "AWS", "Lambda", "DynamoDB", "SageMaker", "Docker", "Git", "Linux/Bash", "Copilot Studio",
-      "Microsoft 365", "Power BI", "Power Automate", "Microsoft Dataverse", "SAP"
+      "Python", "JavaScript", "React", "Node.js", "VBA",
+      "SQL", "PostgreSQL", "MySQL", "AWS", "Docker", "Git",
+      "AI Agents & Workflows", "Prompt Engineering", "RAG", "Power Automate",
+      "Copilot Studio", "Microsoft Dataverse", "Power BI", "SAP"
     ];
     const blocks = skills.map((skill, index) => {
       // Calculate dynamic block size based on text length
