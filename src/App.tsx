@@ -231,8 +231,8 @@ export default function App() {
                 </a>
  
                 <a
-                  href="/TAHA_GILLANI_RESUME.pdf"
-                  download
+                  href="/TAHA_GILLANI_RESUME.pdf?v=2026-12-14"
+                  download="TAHA_GILLANI_RESUME.pdf"
                   className={`flex items-center gap-2 px-4 py-2.5 rounded-lg text-xs font-mono font-bold tracking-wider uppercase transition-all hover:scale-[1.02] ${
                     theme === 'dark'
                       ? 'social-link resume text-white/60 hover:text-[#00FF00] border border-white/10 hover:border-[#00FF00]/40 bg-white/2'
