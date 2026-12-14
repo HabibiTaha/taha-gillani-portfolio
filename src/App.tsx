@@ -165,11 +165,11 @@ export default function App() {
                 <span className="text-[10px] md:text-xs lg:text-sm font-mono border border-cyan-400/30 text-cyan-400 bg-cyan-950/20 px-2.5 py-1 md:px-3 md:py-1.5 rounded-full shadow-[0_0_8px_rgba(6,182,212,0.15)] academic-badge cs font-medium">
                   CS @ U of Lethbridge (2027)
                 </span>
-                <span className="text-[10px] md:text-xs lg:text-sm font-mono border border-emerald-500/30 text-emerald-400 bg-emerald-950/20 px-2.5 py-1 md:px-3 md:py-1.5 rounded-full shadow-[0_0_8px_rgba(16,185,129,0.15)] academic-badge sales font-medium">
-                  $400K+ Commissioned Sales
-                </span>
                 <span className="text-[10px] md:text-xs lg:text-sm font-mono border border-pink-500/30 text-pink-400 bg-pink-950/20 px-2.5 py-1 md:px-3 md:py-1.5 rounded-full shadow-[0_0_8px_rgba(236,72,153,0.15)] academic-badge gpa font-medium">
                   GPA: 3.8 / 4.0
+                </span>
+                <span className="text-[10px] md:text-xs lg:text-sm font-mono border border-yellow-500/30 text-yellow-400 bg-yellow-950/20 px-2.5 py-1 md:px-3 md:py-1.5 rounded-full shadow-[0_0_8px_rgba(234,179,8,0.15)] academic-badge grad font-medium">
+                  Calgary, AB
                 </span>
               </div>
  

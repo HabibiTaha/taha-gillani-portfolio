@@ -38,7 +38,7 @@ export default function TypewriterIntro({
   const line2PartA = "I'm ";
   const line2PartB = "Taha Gillani";
   const line2PartC = ".";
-  const line3Text = "Software & AI Engineer // Innovator // Student";
+  const line3Text = "Software & AI Engineer // Innovator";
 
   const nameGradient =
     theme === 'dark'
