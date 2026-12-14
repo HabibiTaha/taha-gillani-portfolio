@@ -205,7 +205,7 @@ export default function TabsContent({ theme = 'light' }: { theme?: 'dark' | 'lig
               : isLight ? 'text-slate-400 hover:text-slate-700' : 'text-white/40 hover:text-white'
           }`}
         >
-          <span>Projects</span>
+          <span>Featured Work</span>
           {activeTab === 'projects' && (
             <motion.div
               layoutId="activeTabUnderline"
