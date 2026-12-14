@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 
-const BlinkingCursor = () => (
+const BlinkingCursor = ({ theme }: { theme: 'dark' | 'light' }) => (
   <motion.span
     initial={{ opacity: 0 }}
     animate={{ opacity: 1 }}
@@ -11,7 +11,9 @@ const BlinkingCursor = () => (
       repeatType: 'reverse',
       ease: 'easeInOut',
     }}
-    className="inline-block w-[3px] md:w-[4px] h-[0.85em] bg-cyan-400 ml-1 rounded-sm align-middle"
+    className={`inline-block w-[3px] md:w-[4px] h-[0.85em] ml-1 rounded-sm align-middle blinking-cursor ${
+      theme === 'dark' ? 'bg-cyan-400' : 'bg-[#1b365d]'
+    }`}
   />
 );
 
@@ -21,14 +23,27 @@ interface CharItem {
   className?: string;
 }
 
-export default function TypewriterIntro({ onComplete, className }: { onComplete?: () => void; className?: string }) {
+export default function TypewriterIntro({
+  onComplete,
+  className,
+  theme = 'light',
+}: {
+  onComplete?: () => void;
+  className?: string;
+  theme?: 'dark' | 'light';
+}) {
   const [step, setStep] = useState(0);
 
   const line1Text = "Hello, World.";
   const line2PartA = "I'm ";
   const line2PartB = "Taha Gillani";
   const line2PartC = ".";
-  const line3Text = "Engineer // Innovator // Student";
+  const line3Text = "Software & AI Engineer // $400K+ Sales // Builder";
+
+  const nameGradient =
+    theme === 'dark'
+      ? "text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-pink-500 to-yellow-300 font-extrabold bg-[size:200%_auto] animate-gradient-flow"
+      : "text-transparent bg-clip-text bg-gradient-to-r from-[#0f172a] via-[#1b365d] to-[#0284c7] font-extrabold bg-[size:200%_auto] animate-gradient-flow";
 
   // Generate arrays of characters
   const line1Chars: CharItem[] = line1Text.split("").map((char, idx) => ({
@@ -41,7 +56,7 @@ export default function TypewriterIntro({ onComplete, className }: { onComplete?
     ...line2PartB.split("").map((char, idx) => ({
       char,
       id: `l2-b-${idx}`,
-      className: "text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-pink-500 to-yellow-300 font-extrabold bg-[size:200%_auto] animate-gradient-flow"
+      className: nameGradient,
     })),
     ...line2PartC.split("").map((char, idx) => ({ char, id: `l2-c-${idx}` })),
   ];
@@ -131,7 +146,7 @@ export default function TypewriterIntro({ onComplete, className }: { onComplete?
             {item.char}
           </span>
         ))}
-        {isActive && <BlinkingCursor />}
+        {isActive && <BlinkingCursor theme={theme} />}
         {untyped.map((item) => (
           <span key={item.id} className={`opacity-0 select-none pointer-events-none ${item.className || ''}`}>
             {item.char}
@@ -143,7 +158,9 @@ export default function TypewriterIntro({ onComplete, className }: { onComplete?
 
   return (
     <div className={`flex flex-col mb-4 lg:mb-6 ${className || ''}`}>
-      <h1 className="text-2xl md:text-4xl lg:text-5xl xl:text-6xl font-bold tracking-tight uppercase leading-[1.15] text-white">
+      <h1 className={`text-2xl md:text-4xl lg:text-5xl xl:text-6xl font-bold tracking-tight uppercase leading-[1.15] ${
+        theme === 'dark' ? 'text-white' : 'text-slate-900'
+      }`}>
         <span className="block min-h-[1.2em]">
           {renderLine(line1Chars, l1, activeLine === 1)}
         </span>
@@ -151,7 +168,11 @@ export default function TypewriterIntro({ onComplete, className }: { onComplete?
           {renderLine(line2Chars, l2, activeLine === 2)}
         </span>
       </h1>
-      <h2 className="text-[11px] md:text-sm lg:text-base xl:text-[17px] font-bold tracking-[0.25em] uppercase text-violet-400/90 animate-neon-pulse min-h-[1.5em] mt-3 lg:mt-4 font-mono">
+      <h2 className={`text-[11px] md:text-sm lg:text-base xl:text-[17px] font-bold tracking-[0.2em] uppercase min-h-[1.5em] mt-3 lg:mt-4 font-mono ${
+        theme === 'dark'
+          ? 'text-violet-400/90 animate-neon-pulse'
+          : 'text-[#1b365d]'
+      }`}>
         {renderLine(line3Chars, l3, activeLine === 3)}
       </h2>
     </div>

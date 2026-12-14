@@ -398,11 +398,11 @@ export default function PhysicsSkills({ zeroGravity, onToggleGravity, stacked, o
       });
 
       // Clear canvas based on theme
-      ctx.fillStyle = themeRef.current === 'dark' ? '#000000' : '#f8fafc';
+      ctx.fillStyle = themeRef.current === 'dark' ? '#000000' : '#ffffff';
       ctx.fillRect(0, 0, currentWidth, currentHeight);
 
       // Render subtle background grid
-      ctx.strokeStyle = themeRef.current === 'dark' ? 'rgba(255, 255, 255, 0.015)' : 'rgba(15, 23, 42, 0.025)';
+      ctx.strokeStyle = themeRef.current === 'dark' ? 'rgba(255, 255, 255, 0.015)' : 'rgba(15, 23, 42, 0.035)';
       ctx.lineWidth = 1;
       const grid = 40;
       for (let xPos = 0; xPos < currentWidth; xPos += grid) {
@@ -420,8 +420,8 @@ export default function PhysicsSkills({ zeroGravity, onToggleGravity, stacked, o
 
       // Draw category headers if stacked
       if (stackedRef.current) {
-        ctx.fillStyle = themeRef.current === 'dark' ? 'rgba(255, 255, 255, 0.35)' : 'rgba(15, 23, 42, 0.45)';
-        ctx.font = 'bold 9px "Space Mono", monospace';
+        ctx.fillStyle = themeRef.current === 'dark' ? 'rgba(255, 255, 255, 0.35)' : 'rgba(15, 23, 42, 0.55)';
+        ctx.font = 'bold 9.5px "Space Mono", monospace';
         ctx.textAlign = 'center';
         const isMobile = window.innerWidth < 768;
         const numCols = isMobile ? 3 : 5;
@@ -449,13 +449,13 @@ export default function PhysicsSkills({ zeroGravity, onToggleGravity, stacked, o
         const baseColor = (block as any).color;
         const currentTheme = themeRef.current;
 
-        // Map neon colors to high-contrast equivalents in light mode
+        // Map neon colors to refined executive palette in light mode
         let color = baseColor;
         if (currentTheme === 'light') {
-          if (baseColor === '#00FFFF') color = '#0891b2'; // Cyan -> Cyan-600
-          else if (baseColor === '#FF00FF') color = '#c026d3'; // Magenta -> Fuchsia-600
-          else if (baseColor === '#FFFF00') color = '#b45309'; // Yellow -> Amber-700
-          else if (baseColor === '#00FF00') color = '#16a34a'; // Neon Green -> Green-600
+          if (baseColor === '#00FFFF') color = '#1B365D'; // Executive Navy
+          else if (baseColor === '#FF00FF') color = '#0369A1'; // Deep Sky
+          else if (baseColor === '#FFFF00') color = '#334155'; // Slate 700
+          else if (baseColor === '#00FF00') color = '#0F766E'; // Deep Teal
         }
 
         ctx.save();
@@ -470,21 +470,26 @@ export default function PhysicsSkills({ zeroGravity, onToggleGravity, stacked, o
            mouse.position.y <= block.bounds.max.y);
 
         if (isHovered) {
-          // Hover fill state: solid color background, black text (dark mode) or white text (light mode)
-          ctx.shadowBlur = 15;
-          ctx.shadowColor = color;
+          ctx.shadowBlur = currentTheme === 'dark' ? 15 : 10;
+          ctx.shadowColor = currentTheme === 'dark' ? color : 'rgba(15, 23, 42, 0.16)';
           ctx.fillStyle = color;
           ctx.fillRect(-w / 2, -h / 2, w, h);
           
           ctx.fillStyle = currentTheme === 'dark' ? '#000000' : '#ffffff';
           ctx.font = `bold ${fontSize + 1}px "Space Mono", monospace`;
         } else {
-          // Normal state: translucent background, color border, color text
-          ctx.fillStyle = currentTheme === 'dark' ? 'rgba(10, 10, 10, 0.85)' : 'rgba(255, 255, 255, 0.9)';
+          ctx.fillStyle = currentTheme === 'dark' ? 'rgba(10, 10, 10, 0.85)' : '#ffffff';
+          if (currentTheme === 'light') {
+            ctx.shadowBlur = 6;
+            ctx.shadowColor = 'rgba(15, 23, 42, 0.06)';
+            ctx.shadowOffsetY = 2;
+          }
           ctx.fillRect(-w / 2, -h / 2, w, h);
+          ctx.shadowBlur = 0;
+          ctx.shadowOffsetY = 0;
 
-          ctx.strokeStyle = color;
-          ctx.lineWidth = 1.8;
+          ctx.strokeStyle = currentTheme === 'dark' ? color : '#cbd5e1';
+          ctx.lineWidth = currentTheme === 'dark' ? 1.8 : 1.25;
           ctx.strokeRect(-w / 2, -h / 2, w, h);
 
           ctx.fillStyle = color;
@@ -516,45 +521,45 @@ export default function PhysicsSkills({ zeroGravity, onToggleGravity, stacked, o
 
   return (
     <div ref={containerRef} className={`w-full h-full relative overflow-hidden flex flex-col justify-between ${
-      theme === 'dark' ? 'bg-black' : 'bg-slate-50'
+      theme === 'dark' ? 'bg-black' : 'bg-white'
     }`}>
       {/* Simulation HUD bar */}
       <div className={`absolute top-4 left-4 right-4 z-20 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 sm:gap-4 pointer-events-none font-mono text-[9px] ${
         theme === 'dark' ? 'text-white/40' : 'text-slate-500'
       }`}>
-        <div className={`px-3 py-1.5 border rounded flex flex-col gap-0.5 pointer-events-auto shadow-lg ${
+        <div className={`px-3.5 py-2 border rounded-lg flex flex-col gap-0.5 pointer-events-auto shadow-xs ${
           theme === 'dark' ? 'bg-black/90 border-white/10 text-white' : 'bg-white/95 border-slate-200 text-slate-900'
         }`}>
-          <span className={`font-bold tracking-wider ${theme === 'dark' ? 'text-white' : 'text-slate-900'}`}>SKILL ENGINE SANDBOX</span>
-          <span className={`text-[7.5px] font-normal lowercase tracking-normal ${
+          <span className={`font-bold tracking-wider ${theme === 'dark' ? 'text-white' : 'text-[#1b365d]'}`}>SKILL ENGINE SANDBOX</span>
+          <span className={`text-[8px] font-normal lowercase tracking-normal ${
             theme === 'dark' ? 'text-white/40' : 'text-slate-500'
           }`}>feel free to drag blocks around or stack them!</span>
         </div>
         <div className="flex flex-col sm:flex-row gap-2 pointer-events-auto w-full sm:w-auto items-stretch sm:items-center">
           <button
             onClick={onToggleStacked}
-            className={`px-3 py-1 border rounded text-[9px] font-bold transition-all cursor-pointer ${
+            className={`px-3.5 py-1.5 border rounded-lg text-[9px] font-bold transition-all cursor-pointer ${
               stacked
                 ? theme === 'dark'
                   ? 'bg-[#00FFFF] border-[#00FFFF] text-black shadow-[0_0_12px_rgba(0,255,255,0.4)]'
-                  : 'bg-[#0891b2] border-[#0891b2] text-white shadow-[0_0_12px_rgba(8,145,178,0.4)]'
+                  : 'bg-[#1b365d] border-[#1b365d] text-white shadow-xs'
                 : theme === 'dark'
                   ? 'bg-black/80 border-white/20 hover:border-white hover:bg-white/5 text-white'
-                  : 'bg-white/90 border-slate-200 hover:border-slate-400 hover:bg-slate-100 text-slate-700'
+                  : 'bg-white border-slate-200 hover:border-slate-400 hover:bg-slate-50 text-slate-700'
             }`}
           >
             {stacked ? 'GRID STACK: ON' : 'STACK NEATLY'}
           </button>
           <button
             onClick={onToggleGravity}
-            className={`px-3 py-1 border rounded text-[9px] font-bold transition-all cursor-pointer ${
+            className={`px-3.5 py-1.5 border rounded-lg text-[9px] font-bold transition-all cursor-pointer ${
               zeroGravity
                 ? theme === 'dark'
                   ? 'bg-white border-white text-black shadow-[0_0_12px_rgba(255,255,255,0.4)]'
-                  : 'bg-slate-900 border-slate-900 text-white shadow-[0_0_12px_rgba(15,23,42,0.2)]'
+                  : 'bg-slate-900 border-slate-900 text-white shadow-xs'
                 : theme === 'dark'
                   ? 'bg-black/80 border-white/20 hover:border-white hover:bg-white/5 text-white'
-                  : 'bg-white/90 border-slate-200 hover:border-slate-400 hover:bg-slate-100 text-slate-700'
+                  : 'bg-white border-slate-200 hover:border-slate-400 hover:bg-slate-50 text-slate-700'
             }`}
           >
             {zeroGravity ? 'ZERO GRAVITY: ON' : 'ZERO GRAVITY: OFF'}

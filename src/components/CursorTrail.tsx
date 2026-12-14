@@ -211,8 +211,8 @@ export default function CursorTrail({ theme }: CursorTrailProps) {
           ctx.globalCompositeOperation = 'lighter';
           ctx.strokeStyle = `hsla(${hue}, 70%, 55%, ${0.22 * fade})`;
         } else {
-          ctx.globalCompositeOperation = 'multiply';
-          ctx.strokeStyle = `hsla(${hue}, 75%, 45%, ${0.3 * fade})`;
+          ctx.globalCompositeOperation = 'source-over';
+          ctx.strokeStyle = `hsla(212, 55%, 40%, ${0.14 * fade})`;
         }
 
         ctx.lineWidth = 1;

@@ -66,7 +66,7 @@ export default function App() {
   const [zeroGravity, setZeroGravity] = useState(false);
   const [stacked, setStacked] = useState(true);
   const [introCompleted, setIntroCompleted] = useState(false);
-  const [theme, setTheme] = useState<'dark' | 'light'>('dark');
+  const [theme, setTheme] = useState<'dark' | 'light'>('light');
 
   useEffect(() => {
     if (theme === 'light') {
@@ -77,10 +77,10 @@ export default function App() {
   }, [theme]);
 
   return (
-    <div className={`w-full min-h-screen font-mono flex flex-col overflow-x-hidden transition-all duration-1000 ${
+    <div className={`w-full min-h-screen font-mono flex flex-col overflow-x-hidden transition-all duration-700 ${
       theme === 'dark'
         ? 'bg-black text-white selection:bg-accent-neon/30'
-        : 'bg-slate-50 text-slate-900 selection:bg-cyan-200'
+        : 'bg-white text-slate-900 selection:bg-sky-100'
     } ${introCompleted ? 'overflow-y-auto' : 'overflow-y-hidden h-screen'}`}>
       
       {/* ─── THEME TOGGLE BUTTON ─── */}
@@ -93,17 +93,17 @@ export default function App() {
         >
           <button
             onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
-            className={`p-3 rounded-full border backdrop-blur-md transition-all duration-300 shadow-lg group flex items-center justify-center cursor-pointer ${
+            className={`p-3 rounded-full border backdrop-blur-md transition-all duration-300 shadow-sm group flex items-center justify-center cursor-pointer ${
               theme === 'dark'
                 ? 'border-white/10 bg-black/40 hover:bg-white/5 hover:border-white/30 text-white shadow-black/50'
-                : 'border-slate-200 bg-white/40 hover:bg-slate-100/50 hover:border-slate-300 text-slate-800 shadow-slate-200'
+                : 'border-slate-200 bg-white/90 hover:bg-slate-50 hover:border-slate-300 text-slate-700 shadow-slate-200/70'
             }`}
             title={`Switch to ${theme === 'dark' ? 'Light' : 'Dark'} Mode`}
           >
             {theme === 'dark' ? (
               <Sun className="w-5 h-5 text-[#FFFF00] group-hover:scale-110 transition-transform" />
             ) : (
-              <Moon className="w-5 h-5 text-[#c026d3] group-hover:scale-110 transition-transform" />
+              <Moon className="w-5 h-5 text-[#1b365d] group-hover:scale-110 transition-transform" />
             )}
           </button>
         </motion.div>
@@ -113,28 +113,37 @@ export default function App() {
       <CursorTrail theme={theme} />
 
       {/* ─── 1. HERO SECTION (SCROLLABLE INTRO) ─── */}
-      <section className="min-h-screen w-full flex flex-col justify-center items-center py-20 px-6 md:px-12 relative border-b border-white/5">
+      <section className={`min-h-screen w-full flex flex-col justify-center items-center py-20 px-6 md:px-12 relative border-b transition-colors duration-700 ${
+        theme === 'dark' ? 'border-white/5 bg-black' : 'border-slate-200/80 bg-white'
+      }`}>
         
-        {/* Decorative Grid Lines */}
-        <div className="absolute inset-0 pointer-events-none opacity-[0.03] bg-grid bg-repeat" />
+        {/* Subtle Architectural Grid Lines */}
+        <div className={`absolute inset-0 pointer-events-none bg-grid bg-repeat ${
+          theme === 'dark' ? 'opacity-[0.03]' : 'opacity-60'
+        }`} />
 
         <motion.div
           layout
           className={`max-w-5xl xl:max-w-6xl w-full flex flex-col md:flex-row items-center md:items-start z-10 transition-all duration-1000 ${introCompleted ? 'gap-8 md:gap-12 xl:gap-16' : 'gap-0'}`}
         >
           
-          {/* Circular profile image container */}
-          <div className={`transition-all duration-1000 ease-out ${introCompleted ? 'scale-100 opacity-100 w-28 h-28 md:w-36 md:h-36 lg:w-44 lg:h-44 xl:w-48 xl:h-48 mr-0' : 'scale-0 opacity-0 w-0 h-0 overflow-hidden pointer-events-none'}`}>
+          {/* Circular profile image container — seamlessly framed on clean white */}
+          <div className={`transition-all duration-1000 ease-out ${introCompleted ? 'scale-100 opacity-100 w-32 h-32 md:w-40 md:h-40 lg:w-48 lg:h-48 xl:w-52 xl:h-52 mr-0' : 'scale-0 opacity-0 w-0 h-0 overflow-hidden pointer-events-none'}`}>
             <div className="relative group">
-              {/* Cyber glowing halo border */}
-              <div className="absolute -inset-1 rounded-full bg-gradient-to-r from-cyan-400 via-pink-500 to-yellow-300 opacity-60 blur-md group-hover:opacity-100 transition duration-500" />
-              <div className={`relative w-28 h-28 md:w-36 md:h-36 lg:w-44 lg:h-44 xl:w-48 xl:h-48 rounded-full overflow-hidden border bg-black transition-all duration-1000 ${
-                theme === 'dark' ? 'border-white/20' : 'border-slate-200'
+              {theme === 'dark' ? (
+                <div className="absolute -inset-1 rounded-full bg-gradient-to-r from-cyan-400 via-pink-500 to-yellow-300 opacity-60 blur-md group-hover:opacity-100 transition duration-500" />
+              ) : (
+                <div className="absolute -inset-1.5 rounded-full bg-gradient-to-tr from-slate-200/80 via-white to-sky-100/80 opacity-90 blur-sm group-hover:opacity-100 transition duration-500" />
+              )}
+              <div className={`relative w-32 h-32 md:w-40 md:h-40 lg:w-48 lg:h-48 xl:w-52 xl:h-52 rounded-full overflow-hidden transition-all duration-700 ${
+                theme === 'dark'
+                  ? 'border border-white/20 bg-black'
+                  : 'border-2 border-white ring-1 ring-slate-200/90 bg-[#ECEBE9] shadow-[0_14px_34px_rgba(15,23,42,0.10)]'
               }`}>
                 <img
                   src="/taha.jpg"
                   alt="Taha Gillani Profile"
-                  className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                  className="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
                 />
               </div>
             </div>
@@ -144,81 +153,97 @@ export default function App() {
           <div className={`flex-1 flex flex-col justify-between h-full transition-all duration-1000 ${introCompleted ? 'text-center md:text-left' : 'text-center'}`}>
  
             
-            <TypewriterIntro onComplete={() => setIntroCompleted(true)} className={introCompleted ? 'text-center md:text-left' : 'text-center'} />
+            <TypewriterIntro
+              theme={theme}
+              onComplete={() => setIntroCompleted(true)}
+              className={introCompleted ? 'text-center md:text-left' : 'text-center'}
+            />
  
-            {/* Academic & Professional HUD Badges, bio, and social links */}
+            {/* Academic & Professional Badges, bio, and social links */}
             <div className={`transition-all duration-1000 delay-300 ${introCompleted ? 'opacity-100 translate-y-0 h-auto mt-6' : 'opacity-0 translate-y-4 pointer-events-none h-0 overflow-hidden'}`}>
               
-              {/* Academic HUD Badges */}
-              <div className="flex flex-wrap gap-3 md:gap-4 mb-6 justify-center md:justify-start">
-                <span className="text-[10px] md:text-xs lg:text-sm font-mono border border-cyan-400/30 text-cyan-400 bg-cyan-950/20 px-2.5 py-1 md:px-3 md:py-1.5 rounded-md shadow-[0_0_8px_rgba(6,182,212,0.15)] academic-badge cs">
-                  4th-Year CS @ U of Lethbridge
+              {/* Highlight Badges */}
+              <div className="flex flex-wrap gap-2.5 md:gap-3 mb-6 justify-center md:justify-start">
+                <span className="text-[10px] md:text-xs lg:text-sm font-mono border border-cyan-400/30 text-cyan-400 bg-cyan-950/20 px-2.5 py-1 md:px-3 md:py-1.5 rounded-full shadow-[0_0_8px_rgba(6,182,212,0.15)] academic-badge cs font-medium">
+                  CS @ U of Lethbridge (2027)
                 </span>
-                <span className="text-[10px] md:text-xs lg:text-sm font-mono border border-pink-500/30 text-pink-400 bg-pink-950/20 px-2.5 py-1 md:px-3 md:py-1.5 rounded-md shadow-[0_0_8px_rgba(236,72,153,0.15)] academic-badge gpa">
-                  GPA: 3.8
+                <span className="text-[10px] md:text-xs lg:text-sm font-mono border border-emerald-500/30 text-emerald-400 bg-emerald-950/20 px-2.5 py-1 md:px-3 md:py-1.5 rounded-full shadow-[0_0_8px_rgba(16,185,129,0.15)] academic-badge sales font-medium">
+                  $400K+ Commissioned Sales
                 </span>
-                <span className="text-[10px] md:text-xs lg:text-sm font-mono border border-yellow-500/30 text-yellow-400 bg-yellow-950/20 px-2.5 py-1 md:px-3 md:py-1.5 rounded-md shadow-[0_0_8px_rgba(234,179,8,0.15)] academic-badge grad">
-                  ULeth (2027)
+                <span className="text-[10px] md:text-xs lg:text-sm font-mono border border-pink-500/30 text-pink-400 bg-pink-950/20 px-2.5 py-1 md:px-3 md:py-1.5 rounded-full shadow-[0_0_8px_rgba(236,72,153,0.15)] academic-badge gpa font-medium">
+                  GPA: 3.8 / 4.0
                 </span>
               </div>
  
-              <p className="text-xs md:text-sm lg:text-base text-white/50 leading-relaxed max-w-2xl xl:max-w-3xl mb-8 font-sans text-left">
-                I make software, applications and autonomous AI systems that help keep things smooth. At Imperio, I modernized operations across 20+ rental units by architecting full-stack web platforms and automated database pipelines that slashed admin overhead by 10+ hours weekly. My recent work focuses on building agentic workflows and data engines including autonomous market-trading LLM agents and real-time analytics pipelines. Want to collaborate?{' '}
+              <p className={`text-sm md:text-base leading-relaxed max-w-2xl xl:max-w-3xl mb-8 font-sans text-left ${
+                theme === 'dark' ? 'text-white/65' : 'text-slate-600'
+              }`}>
+                Software and AI engineer who also sold $400,000+ on commission—combining technical speed with real business instinct. I build automated software and AI tools that eliminate repetitive admin work, monitor live financial data, and turn messy operational processes into clear, reliable reports. Want to collaborate?{' '}
                 <a
-                  href="mailto:taha.gillani@uleth.ca"
-                  className="underline hover:text-cyan-400 text-white/80 transition-colors"
+                  href="mailto:taha@tahagillani.ca"
+                  className={`underline font-medium transition-colors ${
+                    theme === 'dark'
+                      ? 'text-white/90 hover:text-cyan-400'
+                      : 'text-[#1b365d] hover:text-sky-700'
+                  }`}
                 >
                   email me
                 </a>
+                .
               </p>
  
               {/* Clickable Brand & Action Icon Links */}
-              <div className="flex justify-center md:justify-start items-center gap-4 md:gap-5 lg:gap-6">
+              <div className="flex flex-wrap justify-center md:justify-start items-center gap-3 md:gap-4">
                 <a
                   href="https://github.com/HabibiTaha"
                   target="_blank"
                   rel="noreferrer"
-                  className="social-link github text-white/40 hover:text-[#00FFFF] transition-all hover:scale-115 hover:shadow-[0_0_15px_#00FFFF] p-2.5 md:p-3 rounded-lg border border-white/5 hover:border-[#00FFFF]/30 bg-white/2"
+                  className="social-link github text-white/40 hover:text-[#00FFFF] transition-all hover:scale-105 hover:shadow-[0_0_15px_#00FFFF] p-2.5 md:p-3 rounded-lg border border-white/5 hover:border-[#00FFFF]/30 bg-white/2"
                   title="View GitHub Profile"
                 >
-                  <GithubIcon className="w-5 h-5 md:w-6 md:h-6" />
+                  <GithubIcon className="w-5 h-5 md:w-5 md:h-5" />
                 </a>
  
                 <a
                   href="https://www.linkedin.com/in/taha-gillani/"
                   target="_blank"
                   rel="noreferrer"
-                  className="social-link linkedin text-white/40 hover:text-[#FF00FF] transition-all hover:scale-115 hover:shadow-[0_0_15px_#FF00FF] p-2.5 md:p-3 rounded-lg border border-white/5 hover:border-[#FF00FF]/30 bg-white/2"
+                  className="social-link linkedin text-white/40 hover:text-[#FF00FF] transition-all hover:scale-105 hover:shadow-[0_0_15px_#FF00FF] p-2.5 md:p-3 rounded-lg border border-white/5 hover:border-[#FF00FF]/30 bg-white/2"
                   title="Connect on LinkedIn"
                 >
-                  <LinkedinIcon className="w-5 h-5 md:w-6 md:h-6" />
+                  <LinkedinIcon className="w-5 h-5 md:w-5 md:h-5" />
                 </a>
  
                 <a
                   href="https://www.instagram.com/not_gillani/"
                   target="_blank"
                   rel="noreferrer"
-                  className="social-link instagram text-white/40 hover:text-[#FFFF00] transition-all hover:scale-115 hover:shadow-[0_0_15px_#FFFF00] p-2.5 md:p-3 rounded-lg border border-white/5 hover:border-[#FFFF00]/30 bg-white/2"
+                  className="social-link instagram text-white/40 hover:text-[#FFFF00] transition-all hover:scale-105 hover:shadow-[0_0_15px_#FFFF00] p-2.5 md:p-3 rounded-lg border border-white/5 hover:border-[#FFFF00]/30 bg-white/2"
                   title="Follow on Instagram"
                 >
-                  <InstagramIcon className="w-5 h-5 md:w-6 md:h-6" />
+                  <InstagramIcon className="w-5 h-5 md:w-5 md:h-5" />
                 </a>
  
                 <a
-                  href="mailto:taha.gillani@uleth.ca"
-                  className="social-link email text-white/40 hover:text-[#FF6B35] transition-all hover:scale-115 hover:shadow-[0_0_15px_#FF6B35] p-2.5 md:p-3 rounded-lg border border-white/5 hover:border-[#FF6B35]/30 bg-white/2"
+                  href="mailto:taha@tahagillani.ca"
+                  className="social-link email text-white/40 hover:text-[#FF6B35] transition-all hover:scale-105 hover:shadow-[0_0_15px_#FF6B35] p-2.5 md:p-3 rounded-lg border border-white/5 hover:border-[#FF6B35]/30 bg-white/2"
                   title="Send Email"
                 >
-                  <Mail className="w-5 h-5 md:w-6 md:h-6" strokeWidth={1.8} />
+                  <Mail className="w-5 h-5 md:w-5 md:h-5" strokeWidth={1.8} />
                 </a>
  
                 <a
                   href="/TAHA_GILLANI_RESUME.pdf"
                   download
-                  className="social-link resume text-white/40 hover:text-[#00FF00] transition-all hover:scale-115 hover:shadow-[0_0_15px_#00FF00] p-2.5 md:p-3 rounded-lg border border-white/5 hover:border-[#00FF00]/30 bg-white/2"
+                  className={`flex items-center gap-2 px-4 py-2.5 rounded-lg text-xs font-mono font-bold tracking-wider uppercase transition-all hover:scale-[1.02] ${
+                    theme === 'dark'
+                      ? 'social-link resume text-white/60 hover:text-[#00FF00] border border-white/10 hover:border-[#00FF00]/40 bg-white/2'
+                      : 'bg-[#1b365d] text-white hover:bg-[#13294b] shadow-sm hover:shadow-md border border-[#1b365d]'
+                  }`}
                   title="Download Resume PDF"
                 >
-                  <FileText className="w-5 h-5 md:w-6 md:h-6" strokeWidth={1.8} />
+                  <FileText className="w-4 h-4" strokeWidth={1.8} />
+                  <span>Resume</span>
                 </a>
               </div>
  
@@ -227,22 +252,30 @@ export default function App() {
         </motion.div>
  
         {/* Scroll Indicator */}
-        <div className={`flex flex-col items-center gap-2 text-[9px] md:text-[10px] text-white/30 tracking-[0.2em] font-mono animate-bounce uppercase transition-all duration-1000 delay-700 mt-16 z-20 ${introCompleted ? 'opacity-100 scale-100' : 'opacity-0 scale-0 pointer-events-none'}`}>
+        <div className={`flex flex-col items-center gap-2 text-[9px] md:text-[10px] tracking-[0.2em] font-mono animate-bounce uppercase transition-all duration-1000 delay-700 mt-16 z-20 ${
+          theme === 'dark' ? 'text-white/30' : 'text-slate-400'
+        } ${introCompleted ? 'opacity-100 scale-100' : 'opacity-0 scale-0 pointer-events-none'}`}>
           <span>Scroll Down</span>
           <span>↓</span>
         </div>
 
       </section>
       {/* ─── 2. TABBED CONTENT SECTION (MIDDLE) ─── */}
-      <section className={`w-full py-24 px-6 md:px-24 lg:px-32 border-b border-white/5 bg-studio-900/10 transition-all duration-1000 ${introCompleted ? 'opacity-100' : 'opacity-0 pointer-events-none'}`}>
+      <section className={`w-full py-24 px-6 md:px-24 lg:px-32 border-b transition-all duration-700 ${
+        theme === 'dark'
+          ? 'border-white/5 bg-studio-900/10'
+          : 'border-slate-200/80 bg-slate-50/70'
+      } ${introCompleted ? 'opacity-100' : 'opacity-0 pointer-events-none'}`}>
         <div className="max-w-5xl lg:max-w-6xl xl:max-w-7xl mx-auto flex flex-col items-center">
 
           <div className="w-full text-left">
-            <TabsContent />
+            <TabsContent theme={theme} />
           </div>
 
           {/* Scroll down indicator to sandbox */}
-          <div className="flex flex-col items-center gap-2 text-[9px] text-white/30 tracking-[0.2em] font-mono animate-bounce uppercase mt-16">
+          <div className={`flex flex-col items-center gap-2 text-[9px] tracking-[0.2em] font-mono animate-bounce uppercase mt-16 ${
+            theme === 'dark' ? 'text-white/30' : 'text-slate-400'
+          }`}>
             <span>Scroll to Skills Sandbox</span>
             <span>↓</span>
           </div>
@@ -250,8 +283,8 @@ export default function App() {
       </section>
 
       {/* ─── 3. PHYSICS SKILLS CANVAS (BOTTOM) ─── */}
-      <section className={`w-full flex flex-col border-b h-[80vh] min-h-[700px] relative transition-all duration-1000 ${
-        theme === 'dark' ? 'border-white/5 bg-black' : 'border-slate-200 bg-slate-50'
+      <section className={`w-full flex flex-col border-b h-[80vh] min-h-[700px] relative transition-all duration-700 ${
+        theme === 'dark' ? 'border-white/5 bg-black' : 'border-slate-200/80 bg-white'
       } ${introCompleted ? 'opacity-100' : 'opacity-0 pointer-events-none'}`}>
 
 
@@ -268,10 +301,10 @@ export default function App() {
       </section>
 
       {/* Footer */}
-      <footer className={`w-full py-8 text-center text-[9px] font-mono border-t transition-all duration-1000 ${
+      <footer className={`w-full py-8 text-center text-[10px] font-mono border-t transition-all duration-700 ${
         theme === 'dark'
           ? 'text-white/20 border-white/5 bg-black'
-          : 'text-slate-500 border-slate-200 bg-slate-50'
+          : 'text-slate-500 border-slate-200/80 bg-white'
       } ${introCompleted ? 'opacity-100' : 'opacity-0 pointer-events-none'}`}>
         <span>© 2026 Syed Taha Gillani. All rights reserved.</span>
       </footer>
