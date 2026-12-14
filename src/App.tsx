@@ -176,7 +176,7 @@ export default function App() {
               <p className={`text-sm md:text-base leading-relaxed max-w-2xl xl:max-w-3xl mb-8 font-sans text-left ${
                 theme === 'dark' ? 'text-white/65' : 'text-slate-600'
               }`}>
-                I build full-stack applications, automation pipelines, and autonomous AI systems that solve real operational problems. From modernizing day-to-day workflows across 20+ rental properties at Imperio to engineering real-time market and sports analytics tools, I pair strong software engineering with the business instinct gained from selling over $400K worth of goods. Want to collaborate?{' '}
+                I'm a software and AI engineer with a track record of generating over $400K in gross revenue. I specialize in building automated workflows and data engines that make operations effortless, and I'm also designing games on the side. Want to collaborate?{' '}
                 <a
                   href="mailto:taha@tahagillani.ca"
                   className={`underline font-medium transition-colors ${
