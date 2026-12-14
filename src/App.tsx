@@ -176,7 +176,7 @@ export default function App() {
               <p className={`text-sm md:text-base leading-relaxed max-w-2xl xl:max-w-3xl mb-8 font-sans text-left ${
                 theme === 'dark' ? 'text-white/65' : 'text-slate-600'
               }`}>
-                I'm a software and AI engineer with a track record of generating over $400K in gross revenue. I specialize in building automated workflows and data engines that make operations effortless, and I'm also designing games on the side. Want to collaborate?{' '}
+                I'm a software and AI engineer with a track record of generating over $400K in gross revenue. I focus on automating work with AI, building agents, and designing games on the side. Want to collaborate?{' '}
                 <a
                   href="mailto:taha@tahagillani.ca"
                   className={`underline font-medium transition-colors ${
