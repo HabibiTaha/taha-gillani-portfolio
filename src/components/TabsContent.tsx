@@ -47,7 +47,7 @@ const EXPERIENCE_ITEMS: AccordionItem[] = [
     bullets: [
       'Moved daily operations 100% online across 20+ rental units by building a central web portal where staff track leases, tenants, and maintenance requests in one place.',
       'Eliminated duplicate records and team handoff delays by automating live updates across every staff dashboard whenever a property record changed.',
-      'Saved operations staff 10+ hours every week in manual admin work by sitting directly with property managers and automating their most repetitive daily bottlenecks.'
+      'Saved operations staff 10+ hours every week in manual admin work by sitting with property managers and automating their most repetitive daily bottlenecks.'
     ],
     tech: ['React', 'Node.js', 'MongoDB', 'Workflow Automation', 'Operational Dashboards']
   },
@@ -60,9 +60,9 @@ const EXPERIENCE_ITEMS: AccordionItem[] = [
     logo: '/visions.png',
     logoBg: '#ffffff',
     bullets: [
-      'Generated over $400,000 in gross revenue across home theater, audio, and protection packages by solving customer setup problems, ranking among the top accessory sales reps in Canada.',
+      'Generated over $400,000 in gross revenue across home theater, audio, and protection packages, ranking among the top accessory sales reps in Canada.',
       'Translated complex technical specs into clear, practical value for everyday buyers—building the trust that drove repeat customers and word-of-mouth referrals.',
-      'Maximized profit per sale by tracking daily margin reports and attachment rates, pairing high-margin accessories and warranties to consistently beat revenue targets.'
+      'Maximized profit per sale by tracking daily margin reports and attachment rates, pairing high-margin accessories and warranties to consistently beat targets.'
     ],
     tech: ['Consultative Sales', 'Margin & Commission Analysis', 'Client Advisory', 'Revenue Optimization']
   }
@@ -79,8 +79,8 @@ const PROJECT_ITEMS: AccordionItem[] = [
     logoBg: '#0f172a',
     bullets: [
       'Built an AI assistant that reads live S&P 500 prices, earnings call transcripts, and financial news—replacing hours of daily manual market research.',
-      'Automated trade evaluation by having the AI weigh risk-to-reward on emerging market trends, send structured trade alerts, and execute automated buy/sell rules.',
-      'Added a second AI monitor that scans online news and social sentiment to predict early trends and deliver instant daily briefings straight to Discord.'
+      'Automated trade evaluation by having the AI weigh risk-to-reward on market trends, send structured trade alerts, and execute automated buy/sell rules.',
+      'Added a second AI monitor that scans online news and social sentiment to predict early trends and deliver instant daily briefings in Discord.'
     ],
     tech: ['Python', 'AI Agents', 'Financial Data Feeds', 'Discord Alerts', 'Risk Analysis'],
     github: 'https://github.com/HabibiTaha'

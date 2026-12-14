@@ -130,18 +130,16 @@ export default function App() {
           {/* Circular profile image container — seamlessly framed on clean white */}
           <div className={`transition-all duration-1000 ease-out ${introCompleted ? 'scale-100 opacity-100 w-32 h-32 md:w-40 md:h-40 lg:w-48 lg:h-48 xl:w-52 xl:h-52 mr-0' : 'scale-0 opacity-0 w-0 h-0 overflow-hidden pointer-events-none'}`}>
             <div className="relative group">
-              {theme === 'dark' ? (
+              {theme === 'dark' && (
                 <div className="absolute -inset-1 rounded-full bg-gradient-to-r from-cyan-400 via-pink-500 to-yellow-300 opacity-60 blur-md group-hover:opacity-100 transition duration-500" />
-              ) : (
-                <div className="absolute -inset-1.5 rounded-full bg-gradient-to-tr from-slate-200/80 via-white to-sky-100/80 opacity-90 blur-sm group-hover:opacity-100 transition duration-500" />
               )}
               <div className={`relative w-32 h-32 md:w-40 md:h-40 lg:w-48 lg:h-48 xl:w-52 xl:h-52 rounded-full overflow-hidden transition-all duration-700 ${
                 theme === 'dark'
-                  ? 'border border-white/20 bg-black'
-                  : 'border-2 border-white ring-1 ring-slate-200/90 bg-[#ECEBE9] shadow-[0_14px_34px_rgba(15,23,42,0.10)]'
+                  ? 'border border-white/20 bg-white'
+                  : 'border border-slate-200/80 bg-white shadow-[0_10px_28px_rgba(15,23,42,0.06)]'
               }`}>
                 <img
-                  src="/taha.jpg"
+                  src="/taha.jpg?v=2"
                   alt="Taha Gillani Profile"
                   className="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
                 />
@@ -178,7 +176,7 @@ export default function App() {
               <p className={`text-sm md:text-base leading-relaxed max-w-2xl xl:max-w-3xl mb-8 font-sans text-left ${
                 theme === 'dark' ? 'text-white/65' : 'text-slate-600'
               }`}>
-                Software and AI engineer who also sold $400,000+ on commission—combining technical speed with real business instinct. I build automated software and AI tools that eliminate repetitive admin work, monitor live financial data, and turn messy operational processes into clear, reliable reports. Want to collaborate?{' '}
+                I build full-stack applications, automation pipelines, and autonomous AI systems that solve real operational problems. From modernizing day-to-day workflows across 20+ rental properties at Imperio to engineering real-time market and sports analytics tools, I pair strong software engineering with the business instinct gained from over $400K in commissioned sales. Want to collaborate?{' '}
                 <a
                   href="mailto:taha@tahagillani.ca"
                   className={`underline font-medium transition-colors ${
@@ -238,7 +236,7 @@ export default function App() {
                   className={`flex items-center gap-2 px-4 py-2.5 rounded-lg text-xs font-mono font-bold tracking-wider uppercase transition-all hover:scale-[1.02] ${
                     theme === 'dark'
                       ? 'social-link resume text-white/60 hover:text-[#00FF00] border border-white/10 hover:border-[#00FF00]/40 bg-white/2'
-                      : 'bg-[#1b365d] text-white hover:bg-[#13294b] shadow-sm hover:shadow-md border border-[#1b365d]'
+                      : 'bg-[#1b365d] text-[#ffffff] hover:bg-[#13294b] shadow-sm hover:shadow-md border border-[#1b365d]'
                   }`}
                   title="Download Resume PDF"
                 >

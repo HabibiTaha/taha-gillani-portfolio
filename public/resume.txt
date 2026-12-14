@@ -1,65 +1,89 @@
-SYED TAHA GILLANI
-Calgary, Alberta
+TAHA GILLANI
+Calgary, AB | 403-803-0867 | taha@tahagillani.ca | tahagillani.ca
 LinkedIn: https://www.linkedin.com/in/taha-gillani/
 GitHub:   https://github.com/HabibiTaha
 
 ─────────────────────────────────────────────────────
 PROFESSIONAL SUMMARY
 ─────────────────────────────────────────────────────
-A dynamic Full-Stack Software Engineer and 4th-year Computer Science
-student blending deep technical proficiency (MERN, C++, Cloud
-Infrastructure) with a strong foundation in high-volume sales and
-operational management. Seeking 2026 software engineering internships.
+Software and AI engineer who also sold $400,000+ on commission—combining
+technical speed with real business instinct. I build automated tools and
+AI workflows that eliminate manual admin work and turn messy data into
+clear, reliable reports.
+
+Business & Operations: Profit Margins & Commission Splits • Client Advisory
+& Sales • Process Automation • Financial Reporting • Microsoft 365, Excel &
+Power BI
+
+─────────────────────────────────────────────────────
+PROFESSIONAL EXPERIENCE
+─────────────────────────────────────────────────────
+Full Stack Engineer — Imperio Property Management LTD.
+Calgary, AB | June 2024 – August 2025
+  - Moved daily operations 100% online across 20+ rental units by building
+    a central web portal where staff track leases, tenants, and maintenance
+    requests in one place.
+  - Eliminated duplicate records and team handoff delays by automating live
+    updates across every staff dashboard whenever a property record changed.
+  - Saved operations staff 10+ hours every week in manual admin work by
+    sitting with property managers and automating their most repetitive
+    daily bottlenecks.
+
+Commissioned Sales Specialist — Visions Electronics
+Calgary, AB | October 2024 – August 2025
+  - Generated over $400,000 in gross revenue across home theater, audio,
+    and protection packages, ranking among the top accessory sales reps in
+    Canada.
+  - Translated complex technical specs into clear, practical value for
+    everyday buyers—building the trust that drove repeat customers and
+    word-of-mouth referrals.
+  - Maximized profit per sale by tracking daily margin reports and
+    attachment rates, pairing high-margin accessories and warranties to
+    consistently beat targets.
+
+─────────────────────────────────────────────────────
+SELECTED PROJECTS
+─────────────────────────────────────────────────────
+TradeAI — Automated Market Research & Trade Alert Assistant
+  - Built an AI assistant that reads live S&P 500 prices, earnings call
+    transcripts, and financial news—replacing hours of daily manual market
+    research.
+  - Automated trade evaluation by having the AI weigh risk-to-reward on
+    market trends, send structured trade alerts, and execute automated
+    buy/sell rules.
+  - Added a second AI monitor that scans online news and social sentiment
+    to predict early trends and deliver instant daily briefings in Discord.
+
+Hatewatch — Live NFL Mistake Tracker & Alert Engine
+  - Built a live NFL dashboard that monitors every game in real time and
+    flags everything that goes wrong—turnovers, penalties, blown plays,
+    and costly errors.
+  - Created an automated AI alert system that reads live play-by-play logs
+    and sends instant updates the moment a player commits a costly mistake.
+  - Designed a custom "liability rating" formula that scores and ranks
+    players and teams live on a web dashboard based on who hurts their team
+    the most.
 
 ─────────────────────────────────────────────────────
 EDUCATION
 ─────────────────────────────────────────────────────
-University of Lethbridge | Lethbridge, AB
-  Bachelor of Science, Computer Science (4th Year) | GPA: 3.8
+University of Lethbridge — B.Sc. Computer Science (CGPA: 3.8/4.0)
+Calgary, AB | 2025 – Present
 
-Southern Alberta Institute of Technology (SAIT) | Calgary, AB
-  Graduated: April 2024
+Southern Alberta Institute of Technology (SAIT) — Software Development Diploma
+Calgary, AB | Graduated April 2024
 
-─────────────────────────────────────────────────────
-TECHNICAL SKILLS
-─────────────────────────────────────────────────────
-Languages:        C++, C, Python, JavaScript
-Web & Frameworks: MERN Stack (MongoDB, Express.js, React, Node.js), RESTful APIs
-DevOps & Cloud:   Git, Docker, AWS, Azure
-Audio:            Sound Forge Pro 18, FL Studio
+Southern Alberta Institute of Technology (SAIT) — Bachelor of Business Administration (Coursework)
+Calgary, AB | 2021
 
 ─────────────────────────────────────────────────────
-EXPERIENCE
+TECHNICAL STACK & CREDENTIALS
 ─────────────────────────────────────────────────────
-Commissioned Sales Representative
-Visions Electronics | Calgary, AB
-  - High-volume electronics sales in commission-based environment.
-  - Translates complex technical specs into clear customer value.
-  - Manages client relationships and financial transactions.
-
-Operations & Business Management
-Shell Gas Stations | Yellowknife, NT
-  - Supported daily operations of a high-traffic retail franchise.
-  - Inventory management, vendor relations, financial ledger reconciliation.
-
-─────────────────────────────────────────────────────
-KEY PROJECTS
-─────────────────────────────────────────────────────
-Interactive Physics-Sandbox Developer Portfolio
-  Stack: React, TypeScript, Framer Motion, Matter.js, Vite
-  - Portfolio dashboard built around a high-performance 2D physics engine canvas.
-  - Full-screen scroll-locked boot sequence with slow typewriter intro.
-  - Smooth layout transitions and reveals using Framer Motion.
-  - Interactive Matter.js sandbox with Zero Gravity and category-based stacking.
-  - Passive event handlers resolving mobile and desktop scroll conflicts.
-
-NPC & Item Management Engine
-  Stack: C++, OOP, Bridge Design Pattern, CMake
-  - Major low-level system architecture project.
-  - Bridge pattern decouples abstractions from implementations.
-  - Focused on memory efficiency, pointer management, RAII.
-
-Full-Stack Development (MERN/Cloud)
-  Stack: MongoDB, Express.js, React, Node.js, Docker, AWS, Azure
-  - Robust web applications with RESTful API architecture.
-  - Containerized via Docker, deployed across AWS and Azure pipelines.
+AI & Automation: AI Agents & Workflows, Microsoft Copilot Studio, Power
+  Automate, Microsoft Dataverse, Prompt Engineering, RAG
+Development & Data: Python, SQL (PostgreSQL, MySQL), JavaScript (React,
+  Node.js), Power BI, AWS, SAP, VBA, Git, Docker
+Certifications & Community: Microsoft Office Specialist (Excel, Word) •
+  Volunteer, Pakistani Canada Association (PCA)
+Interests: NFL analytics, combat sports & UFC, pickup basketball, building
+  side projects and games

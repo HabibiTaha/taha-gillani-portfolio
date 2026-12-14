@@ -44,8 +44,9 @@ export default function PhysicsSkills({ zeroGravity, onToggleGravity, stacked, o
     themeRef.current = theme;
   }, [theme]);
   
-  // Track bounds inside refs to keep them updated for the render loop
+  // Track bounds and devicePixelRatio inside refs to keep them updated for the render loop
   const dimensionsRef = useRef({ width: 800, height: 400 });
+  const dprRef = useRef(1);
   const boundaryRefs = useRef<{
     floor: Body | null;
     ceiling: Body | null;
@@ -146,10 +147,14 @@ export default function PhysicsSkills({ zeroGravity, onToggleGravity, stacked, o
     const canvas = canvasRef.current;
     if (!container || !canvas) return;
 
+    const getDpr = () => Math.min(window.devicePixelRatio || 1, 3);
+    const initialDpr = getDpr();
+    dprRef.current = initialDpr;
+
     let width = container.clientWidth || 800;
     let height = container.clientHeight || 400;
-    canvas.width = width;
-    canvas.height = height;
+    canvas.width = Math.round(width * initialDpr);
+    canvas.height = Math.round(height * initialDpr);
     dimensionsRef.current = { width, height };
 
     // ── 1. INITIALIZE MATTER.JS ENGINE ──
@@ -281,6 +286,7 @@ export default function PhysicsSkills({ zeroGravity, onToggleGravity, stacked, o
     canvas.addEventListener('touchend', handleTouchEnd, { capture: true, passive: true });
 
     const mouse = Mouse.create(canvas);
+    mouse.pixelRatio = initialDpr;
     // Set default touchAction to allow trackpad/mobile scrolling on empty space
     canvas.style.touchAction = 'pan-y';
 
@@ -304,9 +310,12 @@ export default function PhysicsSkills({ zeroGravity, onToggleGravity, stacked, o
       for (const entry of entries) {
         const { width: w, height: h } = entry.contentRect;
         if (w === 0 || h === 0) continue;
-        
-        canvas.width = w;
-        canvas.height = h;
+
+        const dpr = getDpr();
+        dprRef.current = dpr;
+        canvas.width = Math.round(w * dpr);
+        canvas.height = Math.round(h * dpr);
+        mouse.pixelRatio = dpr;
         dimensionsRef.current = { width: w, height: h };
 
         const bounds = boundaryRefs.current;
@@ -397,6 +406,10 @@ export default function PhysicsSkills({ zeroGravity, onToggleGravity, stacked, o
         }
       });
 
+      // Reset transform with HiDPI backing-store scale for razor-sharp text and lines
+      const dpr = dprRef.current;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
       // Clear canvas based on theme
       ctx.fillStyle = themeRef.current === 'dark' ? '#000000' : '#ffffff';
       ctx.fillRect(0, 0, currentWidth, currentHeight);
@@ -420,10 +433,11 @@ export default function PhysicsSkills({ zeroGravity, onToggleGravity, stacked, o
 
       // Draw category headers if stacked
       if (stackedRef.current) {
-        ctx.fillStyle = themeRef.current === 'dark' ? 'rgba(255, 255, 255, 0.35)' : 'rgba(15, 23, 42, 0.55)';
-        ctx.font = 'bold 9.5px "Space Mono", monospace';
-        ctx.textAlign = 'center';
         const isMobile = window.innerWidth < 768;
+        ctx.fillStyle = themeRef.current === 'dark' ? 'rgba(255, 255, 255, 0.45)' : 'rgba(15, 23, 42, 0.6)';
+        ctx.font = `700 ${isMobile ? 9 : 11}px "Space Mono", monospace`;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'alphabetic';
         const numCols = isMobile ? 3 : 5;
         const colWidth = currentWidth / numCols;
         
@@ -435,7 +449,7 @@ export default function PhysicsSkills({ zeroGravity, onToggleGravity, stacked, o
 
         const headerY = isMobile ? 110 : 80;
         for (let col = 0; col < numCols; col++) {
-          const x = colWidth * (col + 0.5);
+          const x = Math.round(colWidth * (col + 0.5));
           const headerText = isMobile ? mobileHeaders[col] : CATEGORY_NAMES[col].toUpperCase();
           ctx.fillText(headerText, x, headerY);
         }
@@ -443,8 +457,8 @@ export default function PhysicsSkills({ zeroGravity, onToggleGravity, stacked, o
 
       // Draw each block
       blocks.forEach((block) => {
-        const w = (block as any).w;
-        const h = (block as any).h;
+        const w = Math.round((block as any).w);
+        const h = Math.round((block as any).h);
         const fontSize = (block as any).fontSize || 12;
         const baseColor = (block as any).color;
         const currentTheme = themeRef.current;
@@ -458,9 +472,18 @@ export default function PhysicsSkills({ zeroGravity, onToggleGravity, stacked, o
           else if (baseColor === '#00FF00') color = '#0F766E'; // Deep Teal
         }
 
+        const isFlat = Math.abs(block.angle) < 0.001;
+        const tx = isFlat ? Math.round(block.position.x) : block.position.x;
+        const ty = isFlat ? Math.round(block.position.y) : block.position.y;
+
         ctx.save();
-        ctx.translate(block.position.x, block.position.y);
-        ctx.rotate(block.angle);
+        ctx.translate(tx, ty);
+        if (!isFlat) {
+          ctx.rotate(block.angle);
+        }
+
+        const halfW = Math.round(-w / 2);
+        const halfH = Math.round(-h / 2);
 
         // Check hover / selection
         const isHovered = mouseConstraint.body === block || 
@@ -473,10 +496,12 @@ export default function PhysicsSkills({ zeroGravity, onToggleGravity, stacked, o
           ctx.shadowBlur = currentTheme === 'dark' ? 15 : 10;
           ctx.shadowColor = currentTheme === 'dark' ? color : 'rgba(15, 23, 42, 0.16)';
           ctx.fillStyle = color;
-          ctx.fillRect(-w / 2, -h / 2, w, h);
+          ctx.fillRect(halfW, halfH, w, h);
+          ctx.shadowBlur = 0;
+          ctx.shadowOffsetY = 0;
           
           ctx.fillStyle = currentTheme === 'dark' ? '#000000' : '#ffffff';
-          ctx.font = `bold ${fontSize + 1}px "Space Mono", monospace`;
+          ctx.font = `700 ${fontSize + 1}px "Space Mono", monospace`;
         } else {
           ctx.fillStyle = currentTheme === 'dark' ? 'rgba(10, 10, 10, 0.85)' : '#ffffff';
           if (currentTheme === 'light') {
@@ -484,21 +509,21 @@ export default function PhysicsSkills({ zeroGravity, onToggleGravity, stacked, o
             ctx.shadowColor = 'rgba(15, 23, 42, 0.06)';
             ctx.shadowOffsetY = 2;
           }
-          ctx.fillRect(-w / 2, -h / 2, w, h);
+          ctx.fillRect(halfW, halfH, w, h);
           ctx.shadowBlur = 0;
           ctx.shadowOffsetY = 0;
 
           ctx.strokeStyle = currentTheme === 'dark' ? color : '#cbd5e1';
-          ctx.lineWidth = currentTheme === 'dark' ? 1.8 : 1.25;
-          ctx.strokeRect(-w / 2, -h / 2, w, h);
+          ctx.lineWidth = currentTheme === 'dark' ? 1.5 : 1;
+          ctx.strokeRect(halfW + 0.5, halfH + 0.5, w - 1, h - 1);
 
           ctx.fillStyle = color;
-          ctx.font = `bold ${fontSize}px "Space Mono", monospace`;
+          ctx.font = `700 ${fontSize}px "Space Mono", monospace`;
         }
 
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
-        ctx.fillText(block.label || '', 0, 0);
+        ctx.fillText(block.label || '', 0, 0.5);
 
         ctx.restore();
       });
@@ -535,14 +560,14 @@ export default function PhysicsSkills({ zeroGravity, onToggleGravity, stacked, o
             theme === 'dark' ? 'text-white/40' : 'text-slate-500'
           }`}>feel free to drag blocks around or stack them!</span>
         </div>
-        <div className="flex flex-col sm:flex-row gap-2 pointer-events-auto w-full sm:w-auto items-stretch sm:items-center">
+        <div className="flex flex-col sm:flex-row gap-2 pointer-events-auto w-full sm:w-auto items-stretch sm:items-center sm:mr-14">
           <button
             onClick={onToggleStacked}
             className={`px-3.5 py-1.5 border rounded-lg text-[9px] font-bold transition-all cursor-pointer ${
               stacked
                 ? theme === 'dark'
                   ? 'bg-[#00FFFF] border-[#00FFFF] text-black shadow-[0_0_12px_rgba(0,255,255,0.4)]'
-                  : 'bg-[#1b365d] border-[#1b365d] text-white shadow-xs'
+                  : 'bg-[#1b365d] border-[#1b365d] text-[#ffffff] shadow-xs'
                 : theme === 'dark'
                   ? 'bg-black/80 border-white/20 hover:border-white hover:bg-white/5 text-white'
                   : 'bg-white border-slate-200 hover:border-slate-400 hover:bg-slate-50 text-slate-700'
@@ -556,7 +581,7 @@ export default function PhysicsSkills({ zeroGravity, onToggleGravity, stacked, o
               zeroGravity
                 ? theme === 'dark'
                   ? 'bg-white border-white text-black shadow-[0_0_12px_rgba(255,255,255,0.4)]'
-                  : 'bg-slate-900 border-slate-900 text-white shadow-xs'
+                  : 'bg-slate-900 border-slate-900 text-[#ffffff] shadow-xs'
                 : theme === 'dark'
                   ? 'bg-black/80 border-white/20 hover:border-white hover:bg-white/5 text-white'
                   : 'bg-white border-slate-200 hover:border-slate-400 hover:bg-slate-50 text-slate-700'
